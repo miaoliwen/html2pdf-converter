@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com;">
+  <title>HTML2PDF Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>HTML2PDF</h1>
+      <p class="subtitle">拖拽 HTML 文件即可转换为 PDF</p>
+    </header>
+
+    <div id="drop-zone" class="drop-zone">
+      <div class="drop-content">
+        <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="12" y1="18" x2="12" y2="12"></line>
+          <line x1="9" y1="15" x2="12" y2="12"></line>
+          <line x1="15" y1="15" x2="12" y2="12"></line>
+        </svg>
+        <p class="drop-text">拖拽文件到这里</p>
+        <p class="drop-hint">支持 HTML (UTF-8/GBK/GB2312/Big5) 和图片 (PNG/JPG/GIF/BMP/WebP)</p>
+      </div>
+    </div>
+
+    <div id="file-list" class="file-list"></div>
+
+    <div class="history-section">
+      <div class="history-header">
+        <span class="history-title">转换记录</span>
+        <div class="history-header-right">
+          <span id="history-count" class="history-count">0</span>
+          <button id="clear-history" class="clear-history-btn" title="清空记录">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="history-list" class="history-list">
+        <div class="history-empty">暂无转换记录</div>
+      </div>
+    </div>
+
+    <footer>
+      <div id="status" class="status">就绪</div>
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
